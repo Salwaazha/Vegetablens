@@ -1,12 +1,10 @@
 # SayurLens
 
 Aplikasi web yang mengarahkan kamera ke sebuah sayuran, mengenali jenisnya dengan model
-klasifikasi gambar (TensorFlow.js), lalu meminta model bahasa kecil (Transformers.js)
+klasifikasi gambar (TensorFlow.js), lalu meminta model Transformers.js
 menuliskan satu fakta menarik tentang sayuran tersebut.
 
-Ini adalah versi belajar yang ditulis ulang dari nol dengan arsitektur **vanilla
-JavaScript + Web Components**, sebagai latihan membandingkan pendekatan dengan versi
-aslinya yang dibangun pakai React.
+
 
 ## Menjalankan
 
@@ -15,9 +13,7 @@ npm install
 npm run dev
 ```
 
-Buka `http://localhost:4173` lalu izinkan akses kamera. Model dimuat otomatis saat
-halaman pertama kali dibuka (butuh koneksi internet untuk model bahasa, model deteksi
-sudah tersedia offline di folder `public/model`).
+
 
 ## Struktur proyek
 
