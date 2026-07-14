@@ -1,0 +1,19 @@
+{
+  "name": "sayurlens",
+  "version": "1.0.0",
+  "description": "SayurLens - Kenali sayuran lewat kamera dan dapatkan fakta menarik dari AI (Vanilla JS + Web Components)",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "^3.8.1",
+    "@tensorflow/tfjs": "^4.22.0",
+    "@tensorflow/tfjs-backend-webgpu": "^4.22.0"
+  },
+  "devDependencies": {
+    "vite": "^6.0.7"
+  }
+}
