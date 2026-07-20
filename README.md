@@ -50,8 +50,26 @@ src/
   React.
 - **Loop deteksi berbasis `requestAnimationFrame`** dengan gating berdasar selisih
   waktu, bukan `setTimeout` rekursif yang dihitung dari FPS.
-- **Tanpa PWA/service worker dan tanpa library ikon** — ikon ditulis sebagai inline SVG
-  supaya dependency lebih sedikit.
+
+## PWA & Offline
+
+Proyek ini memakai `vite-plugin-pwa` (berbasis Workbox) untuk menghasilkan:
+
+- `public/manifest.json` — Web App Manifest (name, short_name, ikon 192/512, ikon
+  maskable, theme/background color, display `standalone`) sehingga aplikasi dapat
+  di-install ("Add to Home Screen" / tombol Install di address bar).
+- `dist/sw.js` (di-generate otomatis saat `npm run build`) — Service Worker dengan
+  precaching untuk seluruh aset inti (HTML, CSS, JS, ikon) **dan** berkas model
+  klasifikasi TensorFlow.js (`model.json`, `weights.bin`, `metadata.json`) sehingga
+  fitur deteksi sayuran tetap berfungsi dalam mode offline/pesawat setelah kunjungan
+  pertama.
+- Runtime caching (`CacheFirst`) untuk aset ONNX Runtime (`.wasm`) dan model
+  Transformers.js dari Hugging Face, supaya fitur Fun Fact AI juga bisa dipakai
+  ulang tanpa koneksi setelah pernah diunduh sekali.
+
+Service worker hanya aktif pada hasil build (`npm run build && npm run preview`)
+atau saat sudah di-deploy; pada `npm run dev` (mode development) SW tidak
+diregistrasikan oleh Vite secara default.
 
 Logika inti (ambang kepercayaan deteksi, prompt untuk model bahasa, alur
 idle → scanning → hasil) sengaja dipertahankan sama supaya perbandingan
