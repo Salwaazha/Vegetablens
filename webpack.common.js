@@ -37,6 +37,26 @@ module.exports = {
       },
     },
   },
+  resolve: {
+    // Transformers.js punya jalur kode opsional untuk lingkungan Node.js
+    // (memakai `sharp` untuk image processing & `onnxruntime-node` untuk
+    // backend native), yang di-guard dengan pengecekan environment tapi
+    // tetap dianalisis Webpack saat bundling untuk browser. Tanpa fallback
+    // ini, bundle akan error saat runtime (`__webpack_module__ is not
+    // defined`) karena Webpack salah meng-inject reference ke modul yang
+    // sebenarnya tidak pernah dipakai di browser.
+    // Referensi: https://huggingface.co/docs/transformers.js/en/tutorials/next
+    fallback: {
+      fs: false,
+      path: false,
+      url: false,
+      crypto: false,
+    },
+    alias: {
+      sharp$: false,
+      'onnxruntime-node$': false,
+    },
+  },
   plugins: [
     new HtmlWebpackPlugin({
       template: path.resolve(__dirname, 'src/index.html'),
