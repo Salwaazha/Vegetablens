@@ -1,6 +1,28 @@
-import { pipeline } from '@huggingface/transformers';
 import { GENERATOR_CONFIG, TONE_PRESETS, DEFAULT_TONE } from '../config.js';
 import { sanitizePromptInput, logError } from '../utils/index.js';
+
+// Transformers.js sengaja TIDAK diimpor lewat npm/Webpack di sini.
+// Dist bundle resminya (`@huggingface/transformers/dist/transformers.web.js`)
+// dibuild memakai fitur Webpack Module Federation untuk memilih otomatis
+// antara backend `onnxruntime-web` (browser) / `onnxruntime-node` (Node.js).
+// Fitur itu hanya berfungsi kalau bundle yang MENGIMPORNYA juga menjalankan
+// runtime Module Federation (mis. Next.js) — pada Webpack biasa ini
+// menyebabkan crash runtime "__webpack_module__ is not defined" begitu
+// pipeline() dipanggil, walau proses build sendiri tetap sukses tanpa error.
+// Memuatnya lewat dynamic import CDN (didukung resmi oleh Transformers.js
+// untuk skenario tanpa bundler) membuat browser yang menjalankan modul ini
+// secara native, sepenuhnya menghindari konflik tersebut.
+const TRANSFORMERS_CDN_URL = 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1';
+
+let pipelinePromise = null;
+function loadPipelineFn() {
+  if (!pipelinePromise) {
+    pipelinePromise = import(/* webpackIgnore: true */ TRANSFORMERS_CDN_URL).then(
+      (module) => module.pipeline,
+    );
+  }
+  return pipelinePromise;
+}
 
 function toneInstructionFor(toneId) {
   const preset = TONE_PRESETS.find((entry) => entry.id === toneId);
@@ -50,6 +72,7 @@ class RootFactsService {
   async loadModel(onProgress) {
     const progress_callback = makeProgressReporter(onProgress);
     const supportsWebGPU = typeof navigator !== 'undefined' && 'gpu' in navigator;
+    const pipeline = await loadPipelineFn();
 
     if (supportsWebGPU) {
       try {

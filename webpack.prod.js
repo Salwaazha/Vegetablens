@@ -47,16 +47,19 @@ module.exports = merge(common, {
           },
         },
         {
-          // Model generatif Transformers.js diunduh dari CDN Hugging Face
-          // saat pertama kali dipakai; cache agar sesi berikutnya (termasuk
-          // offline) tidak perlu unduh ulang.
+          // Modul Transformers.js sendiri + model generatifnya diunduh dari
+          // CDN (jsDelivr/Hugging Face) saat pertama kali dipakai; cache
+          // agar sesi berikutnya (termasuk offline) tidak perlu unduh ulang.
           urlPattern: ({ url }) =>
-            url.hostname.includes('huggingface.co') || url.hostname.includes('hf.co'),
+            url.hostname.includes('huggingface.co') ||
+            url.hostname.includes('hf.co') ||
+            url.hostname.includes('jsdelivr.net') ||
+            url.hostname.includes('unpkg.com'),
           handler: 'CacheFirst',
           options: {
             cacheName: 'narrator-model-cache',
             expiration: {
-              maxEntries: 60,
+              maxEntries: 100,
               maxAgeSeconds: 60 * 60 * 24 * 30,
             },
             cacheableResponse: {
