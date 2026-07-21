@@ -1,13 +1,13 @@
 {
-  "name": "SayurLens — Kenali Sayuran dengan AI",
-  "short_name": "SayurLens",
-  "description": "Arahkan kamera ke sayuran, biarkan AI menebak jenisnya sekaligus menuliskan fakta menariknya.",
+  "name": "RootFacts - Fakta Unik Sayuran AI",
+  "short_name": "RootFacts",
+  "description": "Kenali berbagai jenis sayuran melalui kamera dan temukan fakta menarik secara instan dengan bantuan kecerdasan buatan.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait-primary",
-  "background_color": "#0f766e",
-  "theme_color": "#0f766e",
+  "background_color": "#ffffff",
+  "theme_color": "#10b981",
   "lang": "id",
   "icons": [
     {

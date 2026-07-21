@@ -1,1 +1,1 @@
-APP_LINK = https://sayur-lens-by-salwa-zahra.netlify.app/
+APP_URL=

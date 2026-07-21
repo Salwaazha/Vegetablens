@@ -1,8 +1,7 @@
-// Loop deteksi berbasis requestAnimationFrame + gating berdasarkan waktu tempuh,
-// bukan setTimeout rekursif seperti pendekatan umum di React app.
-// rAF berjalan tiap frame browser, tapi callback berat (onTick) hanya dipanggil
-// ketika interval FPS yang diinginkan sudah lewat dan tidak ada tick lain yang masih berjalan.
-
+// Loop deteksi berbasis requestAnimationFrame + gating berdasarkan selisih
+// waktu, bukan setTimeout rekursif. rAF berjalan tiap frame browser, tapi
+// callback berat (onTick) hanya dipanggil ketika interval FPS yang
+// diinginkan sudah lewat dan tidak ada tick lain yang masih berjalan.
 export class ScanLoop {
   #handle = null;
   #busy = false;
@@ -18,6 +17,7 @@ export class ScanLoop {
   start() {
     this.#stopped = false;
     this.#lastTick = 0;
+
     const step = (now) => {
       if (this.#stopped) return;
 
